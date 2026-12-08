@@ -1,4 +1,4 @@
 flask
-werkzeug
-pyngrok
 psycopg2-binary
+pyngrok
+werkzeug
