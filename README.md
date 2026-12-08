@@ -3,6 +3,29 @@
 Продавцы дверей подают заявку (установка / замер проёма),
 установщики и замерщики получают заявку с адресом и телефоном клиента.
 
+## PostgreSQL на вашем компьютере (постоянная база)
+
+Сайт работает с базой **PostgreSQL** (localhost:5432, база `dveriapp`, пользователь `postgres`).
+
+Настройка у себя на ПК (Windows):
+
+1. Скачайте установщик: https://www.postgresql.org/download/windows/ (EDB installer).
+2. Когда установщик спросит **пароль для пользователя postgres** — введите свой (например `zxcmoonlighterzxc`). Остальное по умолчанию: порт 5432, locale default.
+3. Откройте «SQL Shell (psql)», войдите и выполните:
+   ```sql
+   CREATE DATABASE dveriapp;
+   \q
+   ```
+4. В файле `config.json` должна быть строка:
+   ```json
+   "postgres_url": "postgresql://postgres:ВАШ_ПАРОЛЬ@localhost:5432/dveriapp"
+   ```
+5. `pip install -r requirements.txt` и запустите сайт — таблицы создадутся сами.
+
+Если PostgreSQL не запущен или строка пустая — сайт автоматически переключится на локальный файл SQLite (`dveri.db`), ничего не сломается.
+
+Доступ к данным: админ-панель сайта `/admin`, либо pgAdmin / DBeaver (host `localhost`, port `5432`, db `dveriapp`, user `postgres`, ваш пароль).
+
 ## Быстрый запуск (Windows)
 
 1. Установите Python: https://www.python.org/downloads/
